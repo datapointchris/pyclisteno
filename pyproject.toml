@@ -20,11 +20,9 @@ classifiers = [
 # dependency is what keeps the dependency list empty.
 requires-python = ">=3.11"
 
-# No runtime dependencies, click included. Walking click to cover typer as well
-# stopped working at typer 0.27, which vendors its own complete copy of click
-# sharing no base class with the installed one — so the walk matches on the shape
-# both expose rather than on either one's classes, and needs neither installed.
-# See the module docstring in walk.py.
+# No runtime dependencies, click included. The walk matches on the shape click
+# and typer share rather than on either one's classes, so it needs neither
+# installed. The module docstring in walk.py says why.
 dependencies = []
 
 [project.urls]

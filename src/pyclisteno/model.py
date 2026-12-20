@@ -128,8 +128,7 @@ def sequences(model: Model) -> list[tuple[Node, str]]:
 
     The sequence is every ancestor's prefix followed by the node's own, run
     together with no separator: `exgsr`, not `ex g s r`. One stroke rather than
-    four words is the whole point of the analogy the library is named for, and
-    it is what the design settled on before the spaces crept in.
+    four words is the whole point of the analogy the library is named for.
 
     A node under an unassigned parent is unreachable however short its own prefix
     is, so the walk stops rather than producing a sequence nothing can type.
