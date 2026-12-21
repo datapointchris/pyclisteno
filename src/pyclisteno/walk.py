@@ -29,6 +29,7 @@ from collections.abc import Iterator
 from typing import Protocol
 from typing import runtime_checkable
 
+from pyclisteno.ledger import key_of
 from pyclisteno.marks import is_excluded
 from pyclisteno.marks import pinned_prefix
 from pyclisteno.model import Model
@@ -180,7 +181,7 @@ def commands_by_path(app: object) -> dict[str, CommandLike]:
     found: dict[str, CommandLike] = {}
 
     def descend(command: CommandLike, name: str, path: list[str]) -> None:
-        found[' '.join(path)] = command
+        found[key_of(path)] = command
         for child_name, child in child_commands(command, name):
             descend(child, child_name, [*path, child_name])
 

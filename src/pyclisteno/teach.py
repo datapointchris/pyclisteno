@@ -39,7 +39,7 @@ mechanism.
 
 from __future__ import annotations
 
-from pyclisteno.ledger import key_of as path_key
+from pyclisteno.ledger import key_of
 from pyclisteno.model import Model
 from pyclisteno.model import unambiguous_sequences
 from pyclisteno.walk import TyperAppLike
@@ -73,12 +73,12 @@ def typer_targets(app: object) -> dict[str, object]:
         for info in instance.registered_commands:  # type: ignore[attr-defined]
             name = info.name or (get_command_name(info.callback.__name__) if get_command_name is not None else None)
             if name:
-                targets[' '.join([*path, name])] = info
+                targets[key_of([*path, name])] = info
         for info in instance.registered_groups:  # type: ignore[attr-defined]
             name = group_name(info)
             if not name:
                 continue
-            targets[' '.join([*path, name])] = info
+            targets[key_of([*path, name])] = info
             descend(info.typer_instance, [*path, name])
 
     descend(app, [])
@@ -100,6 +100,6 @@ def teach(app: object, model: Model) -> None:
     """
     targets = targets_for(app)
     for node, typed in unambiguous_sequences(model):
-        target = targets.get(path_key(node.path))
+        target = targets.get(key_of(node.path))
         if target is not None:
             target.short_help = hint(typed, node.summary)  # type: ignore[attr-defined]
