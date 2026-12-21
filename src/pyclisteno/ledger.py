@@ -47,6 +47,10 @@ class Ledger:
     retired: dict[str, list[str]] = field(default_factory=dict)
     schema: int = SCHEMA
 
+    def retired_at(self, parent_key: str) -> list[tuple[str, str]]:
+        """Each retired prefix among one parent's children, with the key of the path that held it."""
+        return [(key, prefix) for key, prefixes in self.retired.items() if parent_key_of(key) == parent_key for prefix in prefixes]
+
     def to_dict(self) -> dict:
         return {
             'schema': self.schema,

@@ -151,12 +151,7 @@ def assign_siblings(children: list[Node], parent_key: str, pins: dict[str, str],
     """Assign one sibling set, writing each node's prefix and returning the new entries."""
     assigned: dict[str, str] = {}
     present = {key_of(node.path) for node in children}
-    retired_claims = [
-        Claim(key=key, name=name_of(key), prefix=prefix, live=False)
-        for key, prefixes in ledger.retired.items()
-        if parent_key_of(key) == parent_key
-        for prefix in prefixes
-    ]
+    retired_claims = [Claim(key=key, name=name_of(key), prefix=prefix, live=False) for key, prefix in ledger.retired_at(parent_key)]
     # A sibling still in the tree keeps its whole territory, so a node checked
     # before it cannot take a prefix that captures its name. A path gone from the
     # tree keeps only its string, as a retired one does.

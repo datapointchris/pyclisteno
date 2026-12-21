@@ -36,7 +36,6 @@ from pathlib import Path
 
 from pyclisteno.ledger import Ledger
 from pyclisteno.ledger import key_of
-from pyclisteno.ledger import parent_key_of
 from pyclisteno.model import Model
 from pyclisteno.model import Node
 from pyclisteno.model import unambiguous_sequences
@@ -47,14 +46,6 @@ class Resolution:
     node: Node
     remainder: list[str]
     retired: str | None = None
-
-
-def retired_at(ledger: Ledger, parent_key: str) -> list[str]:
-    retired = []
-    for key, prefixes in ledger.retired.items():
-        if parent_key_of(key) == parent_key:
-            retired.extend(prefixes)
-    return retired
 
 
 def named_child(node: Node, token: str) -> Node | None:
@@ -118,7 +109,7 @@ def resolve(model: Model, tokens: list[str], ledger: Ledger | None = None) -> Re
             node = named
             continue
         child = match_child(node, token)
-        retired = match_retired(retired_at(ledger, key_of(node.path)), token) if ledger else None
+        retired = match_retired([prefix for _, prefix in ledger.retired_at(key_of(node.path))], token) if ledger else None
         if retired is not None and (child is None or len(retired) > len(str(child.prefix))):
             return Resolution(node=node, remainder=tokens[index:], retired=retired)
         if child is None:
