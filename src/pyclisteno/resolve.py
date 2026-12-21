@@ -127,6 +127,11 @@ def resolve(model: Model, tokens: list[str], ledger: Ledger | None = None) -> Re
     return Resolution(node=node, remainder=[])
 
 
+def program_name(argv: list[str]) -> str:
+    """What the user typed to start the program: the basename of `argv[0]`."""
+    return Path(argv[0]).name
+
+
 def expand(model: Model, tokens: list[str], ledger: Ledger | None = None) -> list[str]:
     """The typed sequence as the command it stands for, arguments intact."""
     resolution = resolve(model, tokens, ledger)
@@ -161,7 +166,7 @@ def expand_argv(model: Model, ledger: Ledger | None = None, argv: list[str] | No
     # collecting a module that calls `attach` would otherwise have its own
     # arguments rewritten, and so would anything else importing the CLI. The
     # program has to actually be the tool before its argv is anyone's business.
-    if Path(argv[0]).name != model.tool:
+    if program_name(argv) != model.tool:
         return False
     resolution = resolve(model, tokens, ledger)
     if resolution.retired is not None or not resolution.node.path:

@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import os
 import sys
-from pathlib import Path
 
 from pyclisteno.assign import assign
 from pyclisteno.ledger import load_ledger
@@ -29,6 +28,7 @@ from pyclisteno.model import Model
 from pyclisteno.model import export
 from pyclisteno.pins import load_pins
 from pyclisteno.resolve import expand_argv
+from pyclisteno.resolve import program_name
 from pyclisteno.teach import teach
 from pyclisteno.walk import CommandLike
 from pyclisteno.walk import as_command
@@ -43,7 +43,7 @@ def infer_tool(command: CommandLike) -> str:
     A typer app built without a name converts to a command with none, so the
     fallback is the basename of `argv[0]`.
     """
-    return command.name or Path(sys.argv[0]).name
+    return command.name or program_name(sys.argv)
 
 
 def enroll(app: object, tool: str | None, version: str | None, teaching: bool, expanding: bool) -> Model:
