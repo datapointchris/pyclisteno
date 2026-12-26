@@ -92,13 +92,11 @@ def test_the_hint_reaches_every_level(stores):
     assert '(gnre) Read the last outcome.' in help_for(app, ['glue', 'some-alias', 'nightly'])
 
 
-def test_an_excluded_command_is_shown_without_a_hint(stores):
-    """`destroy` still belongs in help; what it must not have is a fast path."""
+def test_an_excluded_command_gets_no_hint(stores):
+    """`destroy` must not have a fast path, so teaching leaves its row as typer derives it."""
     app = build_fixture_app()
     attach(app, tool='hostile', teaching=True)
-    rendered = help_for(app)
-    assert 'destroy' in rendered
-    assert '(d)' not in rendered
+    assert short_help_of(app, 'destroy') is None
 
 
 def test_teaching_does_not_change_which_commands_exist(stores):
