@@ -1,5 +1,6 @@
+from typing import Any
+
 import click
-import click.testing
 import pytest
 from apps import app_with
 from typer.testing import CliRunner
@@ -36,6 +37,12 @@ def help_for(app, path=()):
     return CliRunner().invoke(app, [*path, '--help']).output
 
 
+def short_help_of(app, key: str) -> str | None:
+    """The string the parent's help row reads for the command at `key`, which is what teaching writes."""
+    target: Any = targets_for(app)[key]
+    return target.short_help
+
+
 def test_every_assigned_node_has_somewhere_to_write(stores):
     """The guard on deriving typer's command names rather than reimplementing them.
 
@@ -54,7 +61,7 @@ def test_a_click_tree_is_written_to_directly(stores):
     """Click commands are the objects that run, so they are their own durable target."""
     app = build_click_app()
     attach(app, tool='demo', teaching=True)
-    assert '(d) Ship it.' in click.testing.CliRunner().invoke(app, ['--help']).output
+    assert short_help_of(app, 'deploy') == '(d) Ship it.'
 
 
 def test_every_command_is_found_at_the_key_the_model_uses():
@@ -73,9 +80,8 @@ def test_teaching_off_leaves_the_help_alone(stores):
 def test_teaching_on_puts_the_short_form_in_the_parents_listing(stores):
     app = build_fixture_app()
     attach(app, tool='hostile', teaching=True)
-    rendered = help_for(app)
-    assert '(ru)' in rendered
-    assert '(g)' in rendered
+    assert (short_help_of(app, 'run') or '').startswith('(ru) ')
+    assert (short_help_of(app, 'glue') or '').startswith('(g) ')
 
 
 def test_the_hint_reaches_every_level(stores):
