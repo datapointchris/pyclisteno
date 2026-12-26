@@ -34,6 +34,8 @@ pin file without a TOML package.
 - **typer and rich are imported inside `try`/`except ImportError`**, in `walk.py`, `teach.py` and
   `markup.py`. An unguarded import makes either one a dependency of every consumer.
 - **`fixture.py` imports typer at module level.** Nothing `__init__.py` imports may import it.
+- **ruff's TID253 holds this.** `banned-module-level-imports` in `pyproject.toml` lists click,
+  typer and rich. `fixture.py` and `tests/` are exempt.
 
 ## Typer rebuilds its tree, so teaching writes to typer's records
 

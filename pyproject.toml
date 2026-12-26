@@ -83,12 +83,22 @@ select = [
 ignore = [
     "SIM108",  # ternary operator — often less readable
 ]
+# The package has no runtime dependency, so click, typer and rich may be
+# imported only inside a function or a try/except ImportError guard.
+extend-select = ["TID253"]
 
 [tool.ruff.lint.isort]
 force-single-line = true
 
+[tool.ruff.lint.flake8-tidy-imports]
+banned-module-level-imports = ["click", "rich", "typer"]
+
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401"]
+# The package root never imports the fixture, and the tests sit outside the
+# package, so both may import typer and click at module level.
+"src/pyclisteno/fixture.py" = ["TID253"]
+"tests/**" = ["TID253"]
 
 [tool.ruff.lint.flake8-import-conventions]
 banned-from = ["datetime", "pyspark.sql.functions", "pyspark.sql.types"]
