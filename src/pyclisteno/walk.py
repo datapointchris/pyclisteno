@@ -76,12 +76,21 @@ def as_command(app: object) -> CommandLike:
     # reaches straight for a private attribute, so anything else arrives as an
     # AttributeError naming typer's internals instead of the caller's mistake.
     if not isinstance(app, TyperAppLike):
-        raise TypeError(f'cannot walk {type(app).__name__}: expected a command tree or a typer app')
+        raise TypeError(
+            f'cannot walk {type(app).__name__}: expected a command tree or a typer app.'
+            ' Pass the finished click command or group, or the typer.Typer() app itself, once every command is added'
+        )
     if convert_typer_app is None:
-        raise TypeError(f'cannot walk {type(app).__name__}: it looks like a typer app, but typer is not installed to convert it')
+        raise TypeError(
+            f'cannot walk {type(app).__name__}: it looks like a typer app, but typer is not installed to convert it.'
+            ' Install typer into the Python running this: pip install typer, or in a uv project: uv add typer'
+        )
     converted = convert_typer_app(app)
     if not isinstance(converted, CommandLike):
-        raise TypeError(f'cannot walk {type(app).__name__}: typer converted it to {type(converted).__name__}, which is not a command')
+        raise TypeError(
+            f'cannot walk {type(app).__name__}: typer converted it to {type(converted).__name__}, which is not a command.'
+            ' Run pip show typer click to see which versions this Python imports'
+        )
     return converted
 
 
