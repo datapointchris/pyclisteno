@@ -2,8 +2,9 @@
 
 State, not cache. Deleting this file silently changes what a typed sequence
 means, which is why it sits under XDG_STATE_HOME in a directory shared by every
-tool and synced across machines — a sequence learned on one machine has to mean
-the same thing on the next.
+tool and meant to be synced across machines. The library never syncs it, so
+whether it is synced is the user's choice. Where it is, a sequence learned on
+one machine means the same thing on the next.
 
 A node is keyed by its path joined with spaces, so `glue nightly run` names the
 `run` under `nightly` under `glue` and the root is the empty string. The value is

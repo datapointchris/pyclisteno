@@ -1,4 +1,7 @@
-"""Learned shortcut, hint, and completion layer for Click and Typer CLIs.
+"""Learned shortcut and hint layer for Click and Typer CLIs.
+
+It writes an index for a shell widget to read, and ships no shell code that
+reads it.
 
 The public surface is deliberately tiny, because the library's value proposition
 is that a CLI can adopt it in one line and drop it in one line. `attach` walks a
