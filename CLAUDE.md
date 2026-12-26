@@ -22,7 +22,9 @@ against the ledger and the pins, `save_ledger` and `export` write the three file
 - **`teaching` is the only option that changes output, and `expanding` the only one that changes
   what runs.** Both default to off, so adopting the library commits to neither.
 - **The pin file cannot stop startup.** A syntax error, a table of the wrong shape, or a pin that is
-  not a prefix of its command's name costs that pin, never the run.
+  not a prefix of its command's name costs that pin, never the run. Under `CLISTENO_DEBUG`,
+  `load_pins` raises `PinFileUnusable` instead of dropping what it cannot read, so a broken file
+  reads apart from an absent one.
 
 ## There is no runtime dependency, click included
 

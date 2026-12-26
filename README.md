@@ -232,7 +232,13 @@ source. A pin is unusable when any of these holds:
 - another command at that level holds the prefix, or retired it
 - it would make typing a sibling's name reach the pinned command
 
-Nothing in the pin file can stop the CLI starting, a syntax error included.
+Nothing in the pin file can stop the CLI starting, a syntax error included. A dropped pin looks the
+same as no pin file. To tell them apart, set `CLISTENO_DEBUG`. Then `attach` raises
+`PinFileUnusable` for any of these:
+
+- a file that cannot be read or parsed
+- a `shortcuts` value that is not a table
+- a pin whose value is not a string
 
 ## Where it writes — the ledger is state to sync, and the model and the index are cache
 

@@ -13,6 +13,7 @@ from pyclisteno.attach import infer_tool
 from pyclisteno.fixture import build_fixture_app
 from pyclisteno.ledger import load_ledger
 from pyclisteno.model import load_model
+from pyclisteno.pins import PinFileUnusable
 from pyclisteno.walk import as_command
 from pyclisteno.walk import walk
 
@@ -113,6 +114,22 @@ def test_a_failure_is_visible_when_asked_for(stores, monkeypatch):
     monkeypatch.setenv(DEBUG_VARIABLE, '1')
     with pytest.raises(TypeError):
         attach(object(), tool='demo')
+
+
+@pytest.mark.parametrize(
+    'text',
+    ['[shortcuts\nrun = ru\n', 'shortcuts = "ru"\n', '[shortcuts]\nrun = 3\n'],
+    ids=['unparseable', 'not-a-table', 'not-a-string'],
+)
+def test_an_unusable_pin_file_is_visible_when_asked_for(stores, monkeypatch, text):
+    """Without the debug variable a dropped pin reads the same as no pin file."""
+    pins = paths.pins_path('demo')
+    pins.parent.mkdir(parents=True)
+    pins.write_text(text)
+    monkeypatch.setenv(DEBUG_VARIABLE, '1')
+    with pytest.raises(PinFileUnusable) as raised:
+        attach(app_with('run'), tool='demo')
+    assert raised.value.path == pins
 
 
 def test_an_unwritable_cache_does_not_reach_the_caller(stores, monkeypatch):

@@ -49,7 +49,7 @@ def infer_tool(command: CommandLike) -> str:
 def enroll(app: object, tool: str | None, version: str | None, teaching: bool, expanding: bool) -> Model:
     command = as_command(app)
     name = tool or infer_tool(command)
-    pins = load_pins(name)
+    pins = load_pins(name, strict=bool(os.environ.get(DEBUG_VARIABLE)))
     model = walk(command, name, version)
     ledger = assign(model, load_ledger(name), pins)
     save_ledger(ledger)
